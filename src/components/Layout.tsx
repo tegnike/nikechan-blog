@@ -20,7 +20,6 @@ export function Layout({ children, title = 'My Portfolio & Blog', currentPath, l
     { href: '/privacy', label: locale === 'ja' ? 'プライバシーポリシー' : 'Privacy Policy' },
     { href: '/terms', label: locale === 'ja' ? '利用規約' : 'Terms of Use' },
     { href: '/guidelines', label: locale === 'ja' ? 'ガイドライン' : 'Guidelines' },
-    { href: '/sponsor', label: locale === 'ja' ? 'スポンサー募集' : 'Sponsorship' },
   ]
 
   // 言語パラメータを保持したURLを生成するヘルパー関数
