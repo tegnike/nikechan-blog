@@ -15,6 +15,7 @@ import { ActivityDetail } from './components/ActivityDetail'
 import { TikTokIntegration } from './components/TikTokIntegration'
 import { License } from './components/License'
 import { LegalPage } from './components/LegalPage'
+import { SponsorPage } from './components/SponsorPage'
 import { DevBlog } from './components/DevBlog'
 import { About } from './components/About'
 import { Tutorial } from './components/Tutorial'
@@ -436,6 +437,25 @@ app.get('/terms', (c) => {
       keywords: locale === 'ja'
         ? '利用規約, 免責事項, 著作権, AIニケちゃん'
         : 'terms of use, disclaimer, copyright, AI Nike Chan',
+    }
+  )
+})
+
+app.get('/sponsor', (c) => {
+  c.header('Cache-Control', 'public, max-age=3600')
+  const currentPath = c.req.path
+  const locale = c.get('locale') as Locale
+
+  return c.render(
+    <Layout currentPath={currentPath} locale={locale}>
+      <SponsorPage />
+    </Layout>,
+    {
+      locale,
+      title: 'ニュース配信のスポンサー枠 | AIニケちゃんオフィシャルサイト',
+      description: 'AIニケちゃんのAIニュース配信に企業の広告を掲載するスポンサー枠の料金、掲載回数、お支払い、お申し込み方法。',
+      canonicalUrl: 'https://nikechan.com/sponsor',
+      keywords: 'スポンサー, 広告, AIニュース, 配信, AIニケちゃん, AITuber',
     }
   )
 })

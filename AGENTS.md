@@ -46,6 +46,7 @@ NIKECHAN BLOG is a portfolio & blog site built with Hono (API) + React (SSR) arc
 - `/gallery` — Fan art gallery, `/gallery/commissioned` — Commissioned works
 - `/guidelines` — Guidelines, `/guidelines/derivative` — Derivative creation guidelines, `/guidelines/ai` — AI usage guidelines
 - `/privacy`, `/terms` — Legal pages
+- `/sponsor` — ニュース配信のスポンサー枠の募集ページ
 - `/developer` — Developer info, `/activities` — Activity list, `/activities/:slug` — Activity detail
 - `/dev-blog` — Blog post list (Markdown + external), `/dev-blog/:slug` — Blog post detail
 - `/about` — Profile page
