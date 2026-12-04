@@ -6,4 +6,5 @@ export const newsLinks: Record<string, string> = {
   'tutorial': '/tutorials',
   'distribution': '/guidelines',
   'realtime-video-aituber': '/dev-blog/realtime-video-aituber',
+  'sponsor': '/sponsor',
 };

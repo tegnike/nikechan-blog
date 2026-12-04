@@ -241,6 +241,7 @@ export function Layout({ children, title = 'My Portfolio & Blog', currentPath, l
               <h2 className="site-footer__heading">{t('home:footer.contact')}</h2>
               <ul className="site-footer__list">
                 <li><a href="https://nikechan.fanbox.cc/" target="_blank" rel="noopener noreferrer">{t('home:support.fanbox.cta')}</a></li>
+                <li><a href={addLangParam('/sponsor')}>{locale === 'ja' ? 'ニュース配信のスポンサー募集' : 'Sponsor our news streams'}</a></li>
                 <li><a href="https://x.com/tegnike" target="_blank" rel="noopener noreferrer">{t('home:footer.xDm')}</a></li>
                 <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
               </ul>

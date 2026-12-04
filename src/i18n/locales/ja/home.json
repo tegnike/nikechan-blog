@@ -13,6 +13,15 @@
     "heading": "最近のアップデート",
     "items": [
       {
+        "id": "sponsor",
+        "tag": "NEW",
+        "date": "2026・12",
+        "title": "AIニュース配信のスポンサー枠の募集を始めました",
+        "description": "YouTubeのAIニュース配信の画面に、企業の広告を掲載するスポンサー枠を設けました。配信画面の右上にある2つのモニターに広告を表示します。2027年1月31日までは、始めたばかりの特別な料金でお受けしています。料金や掲載回数、お申し込み方法は募集のページにまとめています。",
+        "thumbnail": "/static/images/sponsor/news-stream-slots-anchor.webp",
+        "cta": "募集の詳細を見る"
+      },
+      {
         "id": "youtube-1000",
         "tag": "NEW",
         "date": "2026・10",

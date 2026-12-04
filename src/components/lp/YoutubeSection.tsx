@@ -1,4 +1,5 @@
 import { type Locale } from '../../i18n/config'
+import { withLang } from '../../utils/langPath'
 import type { LatestYoutube, YoutubeVideo } from '../../lib/youtube'
 
 type Props = {
@@ -85,6 +86,9 @@ export function YoutubeSection({ locale = 'ja', tone = 'tint', latest }: Props) 
           <a className="nk-btn nk-youtube__btn" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
             <YoutubeIcon />
             {t('チャンネルを見る', 'Visit the channel')}
+          </a>
+          <a className="nk-btn nk-btn--ghost nk-youtube__btn nk-youtube__sponsor" href={withLang('/sponsor', locale)}>
+            {t('スポンサー枠を募集中', 'Become a sponsor')}
           </a>
         </div>
         <ul className="nk-youtube__list">

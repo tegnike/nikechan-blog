@@ -448,14 +448,20 @@ app.get('/sponsor', (c) => {
 
   return c.render(
     <Layout currentPath={currentPath} locale={locale}>
-      <SponsorPage />
+      <SponsorPage locale={locale} />
     </Layout>,
     {
       locale,
-      title: 'ニュース配信のスポンサー枠 | AIニケちゃんオフィシャルサイト',
-      description: 'AIニケちゃんのAIニュース配信に企業の広告を掲載するスポンサー枠の料金、掲載回数、お支払い、お申し込み方法。',
+      title: locale === 'ja'
+        ? 'ニュース配信のスポンサー枠 | AIニケちゃんオフィシャルサイト'
+        : 'Sponsor Slots on Our AI News Streams | AI Nike Chan Official Website',
+      description: locale === 'ja'
+        ? 'AIニケちゃんのAIニュース配信に企業の広告を掲載するスポンサー枠の料金、掲載回数、お支払い、お申し込み方法。'
+        : 'Pricing, number of streams, payment, and how to apply for sponsor ad slots on AI Nike-chan\'s AI news livestreams.',
       canonicalUrl: 'https://nikechan.com/sponsor',
-      keywords: 'スポンサー, 広告, AIニュース, 配信, AIニケちゃん, AITuber',
+      keywords: locale === 'ja'
+        ? 'スポンサー, 広告, AIニュース, 配信, AIニケちゃん, AITuber'
+        : 'sponsor, advertising, AI news, livestream, AI Nike Chan, AITuber',
     }
   )
 })

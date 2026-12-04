@@ -352,8 +352,13 @@ export const AboutPresence: FC<Props> = ({ locale = 'ja' }) => {
             <div className="ai-about-contact__copy">
               <h3 id="contact-title">{t('お問い合わせ', 'Contact')}</h3>
               <p>{t('コラボレーションやサイト・キャラクターに関するお問い合わせは、メールでご連絡ください。', 'For collaboration inquiries or questions about the website and characters, please contact us by email.')}</p>
+              <p>{t('AIニュース配信のスポンサー枠も募集しています。', 'We are also looking for sponsors for our AI news livestreams.')}</p>
             </div>
             <div className="nk-contact-links">
+              <a href={`/sponsor${langQuery}`} className="nk-contact-links__sponsor">
+                <i className="fa-solid fa-bullhorn" aria-hidden="true" />
+                {t('スポンサー募集', 'Sponsorship')}
+              </a>
               <a href={`mailto:${CONTACT_EMAIL}`} className="nk-contact-links__mail">
                 <i className="fa-solid fa-envelope" aria-hidden="true" />
                 {CONTACT_EMAIL}

@@ -2189,6 +2189,17 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
   background: var(--nk-ink);
 }
 
+.nk-contact-links a.nk-contact-links__sponsor {
+  color: #fff;
+  background: var(--nk-pink);
+  box-shadow: inset 0 0 0 1.5px var(--nk-pink);
+}
+
+.nk-contact-links a.nk-contact-links__sponsor:hover {
+  background: var(--nk-ink);
+  box-shadow: inset 0 0 0 1.5px var(--nk-ink);
+}
+
 .nk-contact-links a.nk-contact-links__mail:hover {
   background: var(--nk-pink);
   box-shadow: inset 0 0 0 1.5px var(--nk-pink);
@@ -2580,6 +2591,17 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 
 .nk-youtube__more::after {
   content: " →";
+}
+
+.nk-youtube__sponsor {
+  margin-left: 12px;
+}
+
+@media (max-width: 480px) {
+  .nk-youtube__sponsor {
+    margin-top: 12px;
+    margin-left: 0;
+  }
 }
 
 /* ---------- 活動記録: 依頼の案内 ---------- */
