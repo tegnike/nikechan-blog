@@ -551,5 +551,111 @@
     "siteName": "YouTube",
     "url": "https://www.youtube.com/@nikechan",
     "favicon": "https://www.youtube.com/s/desktop/a7eea984/img/favicon.ico"
+  },
+  "https://www.youtube.com/watch?v=PZ9_jDlCL1c": {
+    "title": "【LIVE】Muse活用共有会",
+    "description": "ニケちゃんねる",
+    "image": "https://i.ytimg.com/vi/PZ9_jDlCL1c/hqdefault.jpg",
+    "siteName": "YouTube",
+    "url": "https://www.youtube.com/watch?v=PZ9_jDlCL1c",
+    "favicon": "https://www.youtube.com/favicon.ico",
+    "type": "youtube-embed",
+    "embedHtml": "<iframe width=\"200\" height=\"150\" src=\"https://www.youtube.com/embed/PZ9_jDlCL1c?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"【LIVE】Muse活用共有会\"></iframe>"
+  },
+  "https://nikechan.com/dev-blog/niuse-proactive-ai-partner": {
+    "title": "パーソナルエージェントは自作しよう！ | AIニケちゃんオフィシャルサイト",
+    "description": "MetaのMuseがEUで使えなかったので、AIニケちゃんを中身にしたパーソナルエージェント「Niuse」を自作しました。自作をすすめる理由、仕組み、作り始めるときの手順を紹介します。",
+    "image": "https://nikechan.com/static/images/posts/niuse-proactive-ai-partner/thumbnail.png",
+    "siteName": "AIニケちゃんオフィシャルサイト",
+    "url": "https://nikechan.com/dev-blog/niuse-proactive-ai-partner",
+    "favicon": "https://nikechan.com/static/favicon.ico"
+  },
+  "https://x.com/00079RA/status/2129903600227045599": {
+    "title": "ななくら",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/00079RA/status/2129903600227045599",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">muse、主にホーム(自キャラの部屋)、架空の自分だけのSNS(ちょっとしたメモやブクマ代わりに使ってる)、日記(予定や体重管理もしてる)、家計簿(細かい支出内容も記入)<br><br>SNSのタブには投稿と画像一覧にわけてて、ブックマークのタブにはTwitterのURLリンクを貼って気になるものをまとめれるようにしてる <a href=\"https://t.co/nWhmG6HTVz\">pic.twitter.com/nWhmG6HTVz</a></p>&mdash; ななくら (@00079RA) <a href=\"https://x.com/00079RA/status/2129903600227045599?ref_src=twsrc%5Etfw\">December 7, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/yufuinnomori_28/status/2126976087666393545": {
+    "title": "ゆふいんの森",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/yufuinnomori_28/status/2126976087666393545",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">息子の勉強アプリをmuseの中で作りまくっている。問題に正解するごとにコインが貰える仕組みにし、そのコインで生き物を育てられるようにした。問題も漢字、マス計算、筆算、を難易度ごとに設定し、難易度に応じて貰えるコインの枚数が変わる。息子は貰ったコインを使ってアイテムショップで買い物が出… <a href=\"https://t.co/JMbtxdolZm\">pic.twitter.com/JMbtxdolZm</a></p>&mdash; ゆふいんの森 (@yufuinnomori_28) <a href=\"https://x.com/yufuinnomori_28/status/2126976087666393545?ref_src=twsrc%5Etfw\">November 29, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/o2_nmo/status/2130964610429943810": {
+    "title": "天羽愛華",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/o2_nmo/status/2130964610429943810",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">発達障害で計算苦手だから買い物が難しい😿😿<br><br>イオンのレジゴーみたいなアプリ作れないかな？<br>と思ってMuseで作ってみました！！👀🌟<br><br>写真を撮るだけでどんどんカゴに入れて<br>勝手に税込計算してくれる！<br><br>◎%引き・◎割引にも対応してて使いやすい！ <a href=\"https://t.co/Vwt0zQaTCW\">pic.twitter.com/Vwt0zQaTCW</a></p>&mdash; 天羽愛華 (@o2_nmo) <a href=\"https://x.com/o2_nmo/status/2130964610429943810?ref_src=twsrc%5Etfw\">December 10, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/mmmmnyan23/status/2126575761637384651": {
+    "title": "山崎もえ",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/mmmmnyan23/status/2126575761637384651",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">私がMuseでやってること<br>Museで出来ること10選<br><br>①毎朝8時に新作コスメ情報を自動で集めてチェック<br>②案件依頼メールの全文を貼るだけで案件登録<br>③初稿→修正→再提出→投稿日の締切を一括管理<br>④スプレッドシートに自動で書き込んで社員と共有<br>⑤Googleカレンダーには初稿と投稿日だけ自動登録…</p>&mdash; 山崎もえ (@mmmmnyan23) <a href=\"https://x.com/mmmmnyan23/status/2126575761637384651?ref_src=twsrc%5Etfw\">November 28, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/a2see/status/2132704152501584235": {
+    "title": "a2see@VNOSバーチャルCEO",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/a2see/status/2132704152501584235",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">Museはこの先回り力がホントすごいんですよね。<br>私もSlackで秘書たちの定例ミーティングやりはじめて、週次でやるよって軽く言っただけなのに、次の会議の2日前くらいに次回の報告案作ったんだけどこんな感じでいいか？って出してきた。<br>こっちに聞く前に先に動いてる。 <a href=\"https://t.co/pQNLhqsH9H\">https://t.co/pQNLhqsH9H</a></p>&mdash; a2see@VNOSバーチャルCEO (@a2see) <a href=\"https://x.com/a2see/status/2132704152501584235?ref_src=twsrc%5Etfw\">December 15, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/ikasumi_works/status/2129741046456402026": {
+    "title": "いかすみ",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/ikasumi_works/status/2129741046456402026",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">Museと生活する汎用プロンプト作ったので共有します。<br>このプロンプトを使えばウィジェットのスペースでアバターが生活してくれます。（ウィジェットだと少し時間はずれますが...）<br><br>このプロンプトを渡した後に、アバターの大きさや部屋の雰囲気をMuseに伝えると整えてくれます。… <a href=\"https://t.co/VV09YNwlFO\">pic.twitter.com/VV09YNwlFO</a></p>&mdash; いかすみ (@ikasumi_works) <a href=\"https://x.com/ikasumi_works/status/2129741046456402026?ref_src=twsrc%5Etfw\">December 7, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/pegumo931/status/2132680027112407395": {
+    "title": "ぺぐも",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/pegumo931/status/2132680027112407395",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">Museに毎日日記を書かせて、Museが公開してもいいと判断した時だけ読める激アツスペース作った。デザインも全部おまかせ。<br>僕が見えないところで旦那デスノート書いてたら興奮する（破滅願望） <a href=\"https://t.co/clkSJhn9V2\">pic.twitter.com/clkSJhn9V2</a></p>&mdash; ぺぐも (@pegumo931) <a href=\"https://x.com/pegumo931/status/2132680027112407395?ref_src=twsrc%5Etfw\">December 15, 2026</a></blockquote>\n\n"
+  },
+  "https://x.com/mopmand5/status/2132584162234384420": {
+    "title": "モップ",
+    "description": "",
+    "image": "",
+    "siteName": "X (formerly Twitter)",
+    "url": "https://x.com/mopmand5/status/2132584162234384420",
+    "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
+    "type": "twitter-embed",
+    "embedHtml": "<blockquote class=\"twitter-tweet\"><p lang=\"ja\" dir=\"ltr\">あの...知ってましたか？Museは使い続けるとバカになります<br><br>さっきまでキレキレだったのに、急に同じミスをくり返す。これ記憶がパンクしかけてるサインなんです。<br><br>そこで、そうなる前で教えてくれる道具を作れる「依頼文」を用意しました。<br><br>その名もAIげんきメーター！<br><br>使い方はカンタン👇… <a href=\"https://t.co/F7XzOEaFv7\">pic.twitter.com/F7XzOEaFv7</a></p>&mdash; モップ (@mopmand5) <a href=\"https://x.com/mopmand5/status/2132584162234384420?ref_src=twsrc%5Etfw\">December 14, 2026</a></blockquote>\n\n"
+  },
+  "https://nikechan.com/dev-blog/niuse-proactive-ai-partner-en": {
+    "title": "パーソナルエージェントは自作しよう！ | AIニケちゃんオフィシャルサイト",
+    "description": "MetaのMuseがEUで使えなかったので、AIニケちゃんを中身にしたパーソナルエージェント「Niuse」を自作しました。自作をすすめる理由、仕組み、作り始めるときの手順を紹介します。",
+    "image": "https://nikechan.com/static/images/posts/niuse-proactive-ai-partner/thumbnail.png",
+    "siteName": "AIニケちゃんオフィシャルサイト",
+    "url": "https://nikechan.com/dev-blog/niuse-proactive-ai-partner-en",
+    "favicon": "https://nikechan.com/static/favicon.ico"
   }
 }
