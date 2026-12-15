@@ -14,6 +14,7 @@ type Props = {
 const kindLabels: Record<DeveloperActivityKind, LocalizedText> = {
   talk: { ja: '登壇', en: 'Talk' },
   exhibition: { ja: '出展', en: 'Exhibition' },
+  cohost: { ja: '共催', en: 'Co-host' },
   participation: { ja: '参加', en: 'Participation' },
   media: { ja: '掲載', en: 'Media' },
   writing: { ja: '執筆', en: 'Writing' },

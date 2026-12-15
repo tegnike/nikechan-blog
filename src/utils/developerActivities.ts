@@ -3,7 +3,7 @@ export type LocalizedText = {
   en: string
 }
 
-export type DeveloperActivityKind = 'talk' | 'exhibition' | 'participation' | 'media' | 'writing'
+export type DeveloperActivityKind = 'talk' | 'exhibition' | 'cohost' | 'participation' | 'media' | 'writing'
 
 export type DeveloperActivityLink = {
   label: LocalizedText
@@ -30,6 +30,33 @@ export type DeveloperActivity = {
 
 // Public records of Nike's events, talks, media coverage, and writing. Add new entries in descending date order.
 export const developerActivities: DeveloperActivity[] = [
+  {
+    slug: 'tripo-charakuru-christmas-hands-on',
+    date: '2026-12-13',
+    kind: 'cohost',
+    title: {
+      ja: 'Tripo × きゃらくる 3Dクリスマスキャラ制作ハンズオン',
+      en: 'Tripo × Charakuru: 3D Christmas Character Hands-on',
+    },
+    description: {
+      ja: 'Tripo AI 連携企画として、AIニケちゃんのDiscordサーバーで開催したオンラインハンズオン。3Dキャラクターの生成から、AIエージェントを使った動作実装、キャンペーン応募までを参加者と制作。共催者として会場を提供（企画・進行：めいさん、ゲスト：Nanoさん）。',
+      en: 'An online hands-on held on the AI Nike-chan Discord server in collaboration with Tripo AI. Participants generated 3D characters, brought them to life with AI agents, and worked toward entering the campaign. Co-hosted by providing the venue (planning and facilitation: Mei; guest: Nano).',
+    },
+    topics: [
+      { ja: 'Tripo', en: 'Tripo' },
+      { ja: 'きゃらくる', en: 'Charakuru' },
+      { ja: '共催', en: 'Co-host' },
+    ],
+    links: [
+      {
+        label: { ja: 'イベントページ', en: 'Event page' },
+        url: {
+          ja: 'https://luma.com/8xnv5w0i',
+          en: 'https://luma.com/8xnv5w0i',
+        },
+      },
+    ],
+  },
   {
     slug: 'ai-character-junin-toiro',
     date: '2026-11-21',
