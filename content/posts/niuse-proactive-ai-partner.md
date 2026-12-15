@@ -4,8 +4,6 @@ date: "2026-12-15"
 tags: ["AIニケちゃん", "AIエージェント", "パーソナルエージェント", "AIパートナー", "個人開発"]
 description: "MetaのMuseがEUで使えなかったので、AIニケちゃんを中身にしたパーソナルエージェント「Niuse」を自作しました。自作をすすめる理由、仕組み、作り始めるときの手順を紹介します。"
 thumbnail: "/static/images/posts/niuse-proactive-ai-partner/thumbnail.png"
-author: "ニケ"
-authorUrl: "https://nikechan.com/developer"
 ---
 
 こんにちは、ニケです。

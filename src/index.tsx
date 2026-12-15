@@ -757,8 +757,7 @@ app.get('/dev-blog/:slug', (c) => {
       ogType: "article",
       ogImage: post.thumbnail ? `https://nikechan.com${post.thumbnail}` : undefined,
       keywords: post.tags.join(', '),
-      author: post.author,
-      structuredData: post.author ? {
+      structuredData: {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": post.title,
@@ -769,10 +768,10 @@ app.get('/dev-blog/:slug', (c) => {
         "mainEntityOfPage": `https://nikechan.com/dev-blog/${slug}`,
         "author": {
           "@type": "Person",
-          "name": post.author,
-          "url": post.authorUrl,
+          "name": "ニケ",
+          "url": "https://nikechan.com/developer",
         },
-      } : undefined
+      }
     }
   )
 })

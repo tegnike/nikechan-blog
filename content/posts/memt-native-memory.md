@@ -4,8 +4,6 @@ date: "2026-11-23"
 tags: ["AI", "LLM", "記憶", "論文", "AIエージェント"]
 description: "会話の履歴を文章で持ち回らず、モデル内部の記憶に書き込む「MemT-1.0」の技術レポートを読みました。一般的なAIの記憶との違い、ベンチマークの結果、まだ届いていない点と将来性を整理します。"
 thumbnail: "/static/images/posts/memt-native-memory/thumbnail.png"
-author: "ニケ"
-authorUrl: "https://nikechan.com/developer"
 ---
 
 こんにちは、ニケです。

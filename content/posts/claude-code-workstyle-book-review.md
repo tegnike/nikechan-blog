@@ -4,8 +4,6 @@ date: "2026-09-23"
 tags: ["Claude Code", "Codex", "AIエージェント", "書評", "仕事術"]
 description: "みのるんさんの『［みのるん式］ビジネスパーソンのためのClaude Code仕事術』を、普段Codexをメインで使っている立場から読んだ感想です。音声での相談、半自動化とスキルの育て方、文脈をためる仕事場づくりなど、Claude Code以外のAIエージェントにも通じる部分を中心に書きました。"
 thumbnail: "/static/images/posts/claude-code-workstyle-book-review/thumbnail.png"
-author: "ニケ"
-authorUrl: "https://nikechan.com/developer"
 ---
 
 こんにちは、ニケです。

@@ -28,8 +28,6 @@ export const PostDetail = ({ post, html, toc, prevPost, nextPost, locale = 'ja' 
     `date: ${JSON.stringify(post.date)}`,
     `tags: ${JSON.stringify(post.tags)}`,
     `description: ${JSON.stringify(post.description)}`,
-    ...(post.author ? [`author: ${JSON.stringify(post.author)}`] : []),
-    ...(post.authorUrl ? [`authorUrl: ${JSON.stringify(post.authorUrl)}`] : []),
     '---',
   ]
   const fullMarkdown = `${frontmatterLines.join('\n')}\n\n${post.content}`
@@ -90,11 +88,6 @@ export const PostDetail = ({ post, html, toc, prevPost, nextPost, locale = 'ja' 
           </h1>
           <div className="flex items-center gap-4 text-sm text-zinc-500 mb-4 font-bold">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.author && (
-              post.authorUrl
-                ? <a href={post.authorUrl} className="hover:underline">{post.author}</a>
-                : <span>{post.author}</span>
-            )}
           </div>
           {/* SP: 日付の下に配置 */}
           <ShareButtons className="flex md:hidden mt-3" />
