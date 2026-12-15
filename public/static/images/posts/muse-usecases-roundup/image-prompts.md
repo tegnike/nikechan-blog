@@ -50,6 +50,33 @@ Change only the headline text. Replace the Japanese headline with this exact Eng
 The only text in the image: "MUSE USE CASES", "HOW EVERYONE USES IT", "AI" on the hairpin, "AITuber" on the T-shirt. No new elements, no symbols, no watermark.
 ```
 
+## サムネイルの作り直し（2026-12-15、いま使っている版）
+
+背景がマイクラ記事の緑と重なったため、日英とも青に変え、Museのアプリアイコンを公式キャラクター「Jolly」に替えた。上の2つの指示文は、元になった緑の版のもの。
+
+- 青は、公式アイコンの実測（#0050D8〜#0080F8）のうち明るい側の #0080F8。MemT記事の濃い青（#004EFD 前後）と見分けるため
+- 参照画像：緑の版のサムネイル、Jollyの公式画像（手を振る姿、顔）
+
+日本語版：
+
+```text
+1枚目の画像（ブログのサムネイル、1200×630px）を編集する。2枚目と3枚目は、Meta Muse の公式キャラクター「Jolly」の参照画像。変えるのは次の2点だけ。
+1. 背景の緑を、明るくあざやかな青の単色 #0080F8 に変える。ごく薄い斜めの帯だけ可。紺や濃い青にしない。緑は一切残さない
+2. 左下の、Mの字のアイコンが入った白い四角いカードを、四角い枠ごと完全に消す。その場所に、Jollyを1体、太い白いふちどりの切り抜きステッカー風に大きく置く。頭のてっぺんはタイトルの白い箱のすぐ下、足元は画面の下端で少し切れてよい。Jollyは2枚目の画像のとおり、片手を上げて笑っている（クリーム色のふわふわの毛、頭から体までひと続きのずんぐりした形、なめらかな楕円の顔、目を細めた笑顔、ほんのり赤いほほ）。人の手や耳、服、持ち物は足さない。立体的なぬいぐるみの質感のまま
+左右の黄色と赤の集中線は、Jollyのまわりに合わせて置き直す。Jollyとニケちゃんの指や体は重ねない
+ほかはすべて1枚目のまま保つ（白いタイトルの箱の位置と大きさ、2行の文字「Museの活用例」「みんなの使い方まとめ」の形と色、右のAIニケちゃんの顔・髪・服・指さしのポーズ、白いふちどり、ヘアピンの AI、Tシャツの AITuber）。
+文字は「Museの活用例」「みんなの使い方まとめ」「AI」「AITuber」だけ。ロゴ、記号、透かし、ほかのキャラクターは足さない。1200×630pxの横長。
+```
+
+英語版（1枚目に上の日本語版、2枚目に緑の英語版を渡した）：
+
+```text
+Edit the first image (a Japanese blog thumbnail, 1200x630px) into its English version. The second image is the previous English thumbnail: use it ONLY as the reference for the headline lettering.
+Change only the headline inside the white rounded box. Replace the Japanese with two lines, exactly as lettered in the second image (same font, size, position, colors): line 1 "MUSE USE CASES" with only "MUSE" in red-pink, line 2 "HOW EVERYONE USES IT" in black.
+Keep everything else exactly as in the first image: the bright blue #0080F8 background, the white box position and size, the fluffy cream mascot with its thick white outline waving at the lower left, the yellow and red burst lines, and the character on the right (face, hair, AI hairpin, AITuber T-shirt, hoodie, shorts, pointing pose, white outline).
+Do not bring over the green background or the white icon card from the second image. No Japanese text, no other text, no logos, no watermark. 1200x630px landscape.
+```
+
 ---
 
 ## cards-*.jpg / cards-*-mobile.jpg「Xの投稿のカード」
