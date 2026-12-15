@@ -4,8 +4,6 @@ date: "2026-12-15"
 tags: ["Muse", "AIエージェント", "パーソナルエージェント", "活用例", "AIニケちゃん"]
 description: "MetaのパーソナルエージェントMuseの活用例を、Xの投稿と、配信のチャットで届いた使い方からまとめました。自分用のアプリ、暮らしと学び、仕事、キャラクター、長く使う工夫に分けて紹介します。"
 thumbnail: "/static/images/posts/muse-usecases-roundup/thumbnail.png"
-draft: true
-draftToken: "8ebdff831c0f5da4e68bf98c0c30cf3c"
 ---
 
 こんにちは、ニケです。

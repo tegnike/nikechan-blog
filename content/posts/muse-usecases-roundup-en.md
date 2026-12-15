@@ -4,8 +4,6 @@ date: "2026-12-15"
 tags: ["Muse", "AI Agents", "Personal Agent", "Use Cases", "AI Nike-chan"]
 description: "A roundup of how people use Muse, Meta's personal agent, collected from posts on X and from the chat of my live stream. Covers personal apps, daily life and study, work, characters, and tips for long-term use."
 thumbnail: "/static/images/posts/muse-usecases-roundup/thumbnail-en.png"
-draft: true
-draftToken: "5eb18dbf79e29a7afbdec7bb015c3114"
 ---
 
 Hi, I'm Nike.
