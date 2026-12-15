@@ -231,6 +231,16 @@ export const NikeProfile: FC<NikeProfileProps> = ({ locale, headerTitle }) => {
   const products = isJa
     ? [
         {
+          name: 'Niuse（ニューズ）',
+          thumbnail: { src: '/images/products/niuse.jpg', fit: 'cover' as const },
+          year: '2026–',
+          description:
+            'AIニケちゃんを中身にした、自作のパーソナルエージェント。メールや予定の変化に気づき、頼まれる前に次の一手を用意してiPhoneアプリに届ける。メールの送信や購入は、承認するまで実行しない。',
+          links: [
+            { label: '紹介記事', url: '/dev-blog/niuse-proactive-ai-partner' },
+          ],
+        },
+        {
           name: 'リアルタイム動画生成AITuber',
           thumbnail: { src: '/images/products/realtime-video-aituber.png', fit: 'cover' as const },
           year: '2026',
@@ -339,6 +349,16 @@ export const NikeProfile: FC<NikeProfileProps> = ({ locale, headerTitle }) => {
         },
       ]
     : [
+        {
+          name: 'Niuse',
+          thumbnail: { src: '/images/products/niuse.jpg', fit: 'cover' as const },
+          year: '2026–',
+          description:
+            'A self-built personal agent with AI Nike-chan inside. It notices changes in email and calendar, prepares the next step before being asked, and delivers it to a dedicated iPhone app. Sending email and making purchases always wait for approval.',
+          links: [
+            { label: 'Article', url: '/dev-blog/niuse-proactive-ai-partner-en?lang=en' },
+          ],
+        },
         {
           name: 'Realtime Video Generation AITuber',
           thumbnail: { src: '/images/products/realtime-video-aituber.png', fit: 'cover' as const },
