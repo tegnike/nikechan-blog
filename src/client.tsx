@@ -1176,65 +1176,43 @@ function bootstrap() {
     if (firstId) selectPlatform(firstId)
   }
 
-  type FanGalleryItem = {
-    dataSrc: string
-    src: string
-    srcSet?: string
-    alt: string
-    caption: string
-    url?: string
+  function setupCharacterFanArt() {
+    const section = document.querySelector<HTMLElement>('.nk-fan-art')
+    const button = section?.querySelector<HTMLButtonElement>('.nk-fan-art__pause')
+    if (!section || !button) return
+
+    button.addEventListener('click', () => {
+      const paused = section.toggleAttribute('data-paused')
+      button.ariaLabel = (paused ? button.dataset.resume : button.dataset.pause) ?? ''
+    })
+
+    // 一部だけ見えている作品でも、Tab移動時に絵と作者名をまとめて表示する。
+    section.addEventListener('focusin', event => {
+      if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return
+      event.target.closest('.nk-fan-card')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+    })
   }
 
   function setupFanGalleryInfiniteScroll() {
     const list = document.querySelector<HTMLElement>('[data-fan-gallery-list]')
     const sentinel = document.querySelector<HTMLElement>('[data-fan-gallery-sentinel]')
-    const dataEl = document.querySelector<HTMLScriptElement>('[data-fan-gallery-remaining]')
-    if (!list || !sentinel || !dataEl || !('IntersectionObserver' in window)) return
-
-    let remaining: FanGalleryItem[] = []
-    try {
-      remaining = JSON.parse(dataEl.textContent || '[]')
-    } catch {
-      return
-    }
-    if (!remaining.length) {
+    const template = document.querySelector<HTMLTemplateElement>('[data-fan-gallery-remaining]')
+    if (!list || !sentinel || !template) return
+    const remaining = template.content
+    if (!('IntersectionObserver' in window)) {
+      list.appendChild(remaining)
       sentinel.remove()
       return
     }
 
-    const pageSize = Number(dataEl.dataset.fanGalleryPageSize || 24)
-    let cursor = 0
-
+    const pageSize = Number(template.dataset.fanGalleryPageSize || 24)
     const renderBatch = () => {
-      const batch = remaining.slice(cursor, cursor + pageSize)
-      cursor += batch.length
-      const fragment = document.createDocumentFragment()
-      batch.forEach((item) => {
-        const cell = document.createElement('div')
-        cell.className = 'relative group overflow-hidden rounded-lg cursor-pointer gallery-item aspect-square'
-        cell.dataset.src = item.dataSrc
-        cell.dataset.caption = item.caption
-        cell.dataset.url = item.url || ''
-        cell.dataset.caption2 = ''
-        cell.dataset.url2 = ''
+      // SSRと同一のカードを移し、画像・作者リンク・拡大表示の属性を揃える。
+      for (let i = 0; i < pageSize && remaining.firstElementChild; i++) {
+        list.appendChild(remaining.firstElementChild)
+      }
 
-        const img = document.createElement('img')
-        img.src = item.src
-        if (item.srcSet) {
-          img.srcset = item.srcSet
-          img.sizes = '(max-width: 768px) 50vw, 25vw'
-        }
-        img.alt = item.alt
-        img.className = 'w-full h-full object-cover'
-        img.loading = 'lazy'
-        img.decoding = 'async'
-
-        cell.appendChild(img)
-        fragment.appendChild(cell)
-      })
-      list.appendChild(fragment)
-
-      if (cursor >= remaining.length) {
+      if (!remaining.firstElementChild) {
         sentinel.remove()
         observer.disconnect()
         return
@@ -1509,6 +1487,7 @@ function bootstrap() {
     setupTwitterEmbeds() // Twitter埋め込みウィジェット
     setupWorldPlatformMap() // Worldページ放射状プラットフォームマップ
     setupAiNewsInfiniteScroll() // AIニュース無限スクロール
+    setupCharacterFanArt()
     setupFanGalleryInfiniteScroll() // ファンアートギャラリー無限スクロール
   })
 }

@@ -303,7 +303,7 @@ app.get('/gallery', (c) => {
   const locale = c.get('locale') as Locale
   return c.render(
     <Layout currentPath={currentPath} locale={locale}>
-      <FanGallery locale={locale} />
+      <FanGallery locale={locale} character={c.req.query('character')} />
     </Layout>,
     {
       locale,

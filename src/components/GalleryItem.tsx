@@ -10,9 +10,10 @@ type GalleryItemProps = {
   url2?: string;
   className?: string;
   imageSizes?: string;
+  duplicate?: boolean;
 }
 
-export function GalleryItem({ src, alt, caption, url, caption2, url2, className = '', imageSizes = '(max-width: 768px) 100vw, 66vw' }: GalleryItemProps) {
+export function GalleryItem({ src, alt, caption, url, caption2, url2, className = '', imageSizes = '(max-width: 768px) 100vw, 66vw', duplicate }: GalleryItemProps) {
   const { openModal } = useGalleryModalContext()
   const optimizedImage = getOptimizedImageSources(src)
 
@@ -21,7 +22,10 @@ export function GalleryItem({ src, alt, caption, url, caption2, url2, className 
   }
 
   return (
-    <div 
+    <button
+      type="button"
+      tabIndex={duplicate ? -1 : undefined}
+      data-gallery-copy={duplicate || undefined}
       onClick={handleClick}
       className={`relative group overflow-hidden rounded-lg cursor-pointer gallery-item ${className}`}
       data-src={src}
@@ -39,6 +43,6 @@ export function GalleryItem({ src, alt, caption, url, caption2, url2, className 
         loading="lazy"
         decoding="async"
       />
-    </div>
+    </button>
   )
 }

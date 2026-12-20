@@ -26,7 +26,7 @@ export function GalleryModalProvider({ children }: { children: ReactNode }) {
   const isOpen = items.length > 0
 
   const buildItemsFromDom = () => {
-    const elements = Array.from(document.querySelectorAll('.gallery-item')) as HTMLElement[]
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('.gallery-item:not([data-gallery-copy])'))
     return elements.map(el => ({
       src: el.getAttribute('data-src') || '',
       caption: el.getAttribute('data-caption') || '',
@@ -76,4 +76,4 @@ export function useGalleryModalContext() {
     throw new Error('useGalleryModalContext must be used within a GalleryModalProvider')
   }
   return context
-}  
+}

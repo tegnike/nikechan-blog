@@ -2006,6 +2006,227 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
   border-top: 1px solid var(--nk-line);
 }
 
+/* キャラクター詳細・ファンアート一覧 */
+.nk-fan-art {
+  min-width: 0;
+  scroll-margin-top: 110px;
+  overflow: hidden;
+  border: var(--profile-frame);
+  border-radius: var(--profile-radius);
+  background: white;
+}
+
+.nk-fan-art__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 34px 40px 18px;
+}
+
+.nk-fan-art__header .character-section-heading {
+  margin: 0 auto 0 0;
+}
+
+.nk-fan-art__pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--nk-line);
+  border-radius: 50%;
+  color: var(--nk-ink);
+}
+
+.nk-fan-art:not([data-paused]) .lucide-play,
+.nk-fan-art[data-paused] .lucide-pause {
+  display: none;
+}
+
+.nk-fan-art__band {
+  margin: 2% -18px calc(2% + 16px);
+  rotate: -3deg;
+}
+
+.nk-fan-art__window {
+  overflow: clip;
+  padding-block: 9px;
+}
+
+.nk-fan-art__track,
+.nk-fan-art__set {
+  display: flex;
+  width: max-content;
+}
+
+.nk-fan-art__track {
+  animation: nk-marquee 60s linear infinite;
+}
+
+.nk-fan-art__window:nth-child(2) .nk-fan-art__track {
+  animation-duration: 75s;
+  animation-direction: reverse;
+  animation-delay: -12s;
+}
+
+/* 末尾も同じ間隔にして、ちょうど1組分移動したところでつなぐ */
+.nk-fan-art__set {
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.nk-fan-art__set .nk-fan-card {
+  width: clamp(158px, 46vw, 236px);
+}
+
+.nk-fan-art[data-paused] .nk-fan-art__track,
+.nk-fan-art__band:focus-within .nk-fan-art__track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .nk-fan-art__band:hover .nk-fan-art__track {
+    animation-play-state: paused;
+  }
+}
+
+.nk-fan-card {
+  margin: 0;
+  min-width: 0;
+}
+
+.nk-fan-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--nk-line);
+  border-radius: var(--profile-item-radius, 12px);
+  background: color-mix(in srgb, var(--char-color, var(--nk-violet)) 7%, white);
+}
+
+.nk-fan-card__image--full img {
+  object-fit: contain;
+}
+
+.nk-fan-card figcaption {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nk-ink-soft);
+}
+
+.nk-fan-card figcaption a {
+  display: inline-block;
+  padding: 4px 0;
+  text-underline-offset: 3px;
+}
+
+.nk-fan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.nk-fan-filter a {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--nk-line);
+  color: var(--nk-ink);
+  background: white;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nk-fan-filter a[aria-current] {
+  border-color: var(--nk-ink);
+  color: white;
+  background: var(--nk-ink);
+}
+
+/* キーボード移動時は本来の順序で全作品にフォーカスできるようにする */
+.nk-fan-art__band:has(:focus-visible) {
+  margin-inline: 0;
+  rotate: none;
+}
+
+.nk-fan-art__window:has(:focus-visible) {
+  overflow-x: auto;
+}
+
+.nk-fan-art__window:has(:focus-visible) .nk-fan-art__track {
+  animation: none;
+}
+
+.nk-fan-art__window:has(:focus-visible) .nk-fan-art__set[aria-hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nk-fan-art__band {
+    margin-inline: 0;
+    rotate: none;
+  }
+
+  .nk-fan-art__window {
+    overflow-x: auto;
+  }
+
+  .nk-fan-art__track {
+    animation: none;
+  }
+
+  .nk-fan-art__set[aria-hidden],
+  .nk-fan-art__pause {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nk-fan-art__header {
+    padding: 22px 18px 12px;
+    gap: 8px;
+  }
+
+  .nk-fan-art__header .nk-btn {
+    font-size: 12px;
+    padding: 11px 13px;
+    gap: 5px;
+  }
+
+  .nk-fan-art__header h2 {
+    font-size: 22px;
+  }
+
+  .nk-fan-art__pause {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nk-fan-filter a {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 366px) {
+  .nk-fan-art__header {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+
+  .nk-fan-art__header h2 {
+    font-size: 18px;
+  }
+
+  .nk-fan-art__header .nk-btn {
+    padding-inline: 9px;
+  }
+}
+
 /* キャラクター詳細: 折りたたみ章（二次創作・活動記録）も他の区画と同じ枠・見出しに揃える */
 .character-detail-page .character-chapter {
   padding: 40px;
@@ -2714,6 +2935,7 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
  */
 :is(
   .nk-hover-fill,
+  .nk-fan-filter a:not([aria-current]),
   .design-action-button,
   .design-toggle-link:not(.design-toggle-link--active),
   .ai-about-actions a,
@@ -2737,6 +2959,7 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 
 :is(
   .nk-hover-fill,
+  .nk-fan-filter a:not([aria-current]),
   .design-action-button,
   .design-toggle-link:not(.design-toggle-link--active),
   .ai-about-actions a:not(:first-child),
@@ -2812,6 +3035,7 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 }
 
 /* 文中のリンク: 下線だけ。色は変えない */
+.nk-fan-card figcaption a:hover,
 .ai-about-quote__links a:hover,
 .nk-youtube__more:hover {
   text-decoration: underline;

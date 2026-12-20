@@ -1,6 +1,8 @@
 import { type CSSProperties, type FC, type ReactNode } from 'react'
 import { Locale } from '../i18n/config'
 import { getCharacterImage } from '../lib/characterImages'
+import { featuredCharacters } from '../utils/characterFanArt'
+import { CharacterFanArt } from './CharacterFanArt'
 import { ArrowLeft, Download, ExternalLink } from 'lucide-react'
 import { Blob, BlobDefs } from './lp/Blob'
 
@@ -145,6 +147,7 @@ export const CharacterDetail: FC<CharacterDetailProps> = ({
   trihedralFigure,
 }) => {
   const heroImage = getCharacterImage(image)
+  const fanArtCharacter = featuredCharacters.find(id => id === currentCharacterId)
   const langQuery = locale !== 'ja' ? `?lang=${locale}` : ''
   const displayCatchphrase = locale === 'ja' ? catchphrase : (catchphraseEn || catchphrase)
   const displayCatchphraseLines = locale === 'ja' ? catchphraseLines : (catchphraseLinesEn || catchphraseLines)
@@ -247,6 +250,7 @@ export const CharacterDetail: FC<CharacterDetailProps> = ({
               <a href="#overview">{overviewNavLabel || (locale === 'ja' ? '概要' : 'Overview')}</a>
             )}
             {trihedralFigure && <a href="#reference">{locale === 'ja' ? '三面図' : 'Reference'}</a>}
+            {fanArtCharacter && <a href="#fan-art">{locale === 'ja' ? 'ファンアート' : 'Fan art'}</a>}
             {(historyItems || products || customSections) && (
               <a href="#explore">{workNavLabel || (locale === 'ja' ? '活動・作品' : 'Work & Activity')}</a>
             )}
@@ -301,7 +305,7 @@ export const CharacterDetail: FC<CharacterDetailProps> = ({
         )}
 
       {/* Additional Sections */}
-      {(historyItems || products || supportLinks || customSections || trihedralFigure) && (
+      {(historyItems || products || supportLinks || customSections || trihedralFigure || fanArtCharacter) && (
         <div className="character-additional-sections">
             {/* Trihedral Figure Section (三面図) */}
             {trihedralFigure && (
@@ -337,6 +341,8 @@ export const CharacterDetail: FC<CharacterDetailProps> = ({
                 </div>
               </div>
             )}
+
+            {fanArtCharacter && <CharacterFanArt character={fanArtCharacter} locale={locale} />}
 
             {(historyItems || products) && (
               <section className="character-work-section" id="explore">

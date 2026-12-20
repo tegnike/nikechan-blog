@@ -1,48 +1,24 @@
-import { GalleryToggle } from './GalleryToggle'
-import { GalleryItem } from './GalleryItem'
+import { getT, type Locale } from '../i18n/config'
+import { characterFanArt, featuredCharacters } from '../utils/characterFanArt'
 import { fanArts } from '../utils/fanArtsData'
 import { shuffle } from '../utils/galleryData'
-import { getOptimizedImageSources } from '../utils/imageOptimization'
-import { getT, type Locale } from '../i18n/config'
+import { withLang } from '../utils/langPath'
+import { FanArtCard } from './FanArtCard'
+import { GalleryToggle } from './GalleryToggle'
 
 type Props = {
-  locale?: Locale;
+  locale?: Locale
+  character?: string
 }
 
-// このページはハイドレートされない（サーバーでHTML文字列を生成するだけ）。
-// 追加読み込みはReactの状態ではなく、client.tsx側のvanilla JS
-// （setupFanGalleryInfiniteScroll）が data-fan-gallery-remaining の
-// JSONを読んで DOM に直接ノードを足す方式で行う。
 const PAGE_SIZE = 24
 
-function buildItemMeta(t: ReturnType<typeof getT>, author: string) {
-  const isAnonymous = author.startsWith('xxx_')
-  return {
-    alt: isAnonymous ? '' : t('gallery:fan.altText', { author }),
-    caption: isAnonymous ? '' : t('gallery:fan.caption', { author }),
-    url: isAnonymous ? undefined : `https://x.com/${encodeURIComponent(author)}`,
-  }
-}
-
-export function FanGallery({ locale = 'ja' }: Props) {
-  const t = getT(locale);
-  const shuffled = shuffle([...fanArts])
-  const initialItems = shuffled.slice(0, PAGE_SIZE)
-  const remainingItems = shuffled.slice(PAGE_SIZE)
-  const hasMore = remainingItems.length > 0
-
-  const remainingPayload = remainingItems.map(({ src, author }) => {
-    const optimized = getOptimizedImageSources(src)
-    const meta = buildItemMeta(t, author)
-    return {
-      dataSrc: src,
-      src: optimized?.src ?? src,
-      srcSet: optimized?.srcSet,
-      alt: meta.alt,
-      caption: meta.caption,
-      url: meta.url,
-    }
-  })
+export function FanGallery({ locale = 'ja', character }: Props) {
+  const t = getT(locale)
+  const selected = featuredCharacters.find(id => id === character)
+  const items = selected ? characterFanArt(selected) : shuffle(fanArts)
+  const cards = items.map(art => <FanArtCard key={art.src} art={art} locale={locale} />)
+  const hasMore = cards.length > PAGE_SIZE
 
   return (
     <div className="character-page gallery-redesign min-h-screen">
@@ -50,7 +26,7 @@ export function FanGallery({ locale = 'ja' }: Props) {
         <div className="character-detail-hero__grid" aria-hidden="true" />
         <div className="site-page-hero__inner">
           <h1 id="gallery-title">GALLERY</h1>
-          <p>{locale === 'ja' ? 'AIニケちゃんのファンアートと作品をまとめたギャラリー' : 'Fan art and works featuring AI Nike-chan'}</p>
+          <p>{locale === 'ja' ? 'AIニケちゃんと仲間たちのファンアート' : 'Fan art of AI Nike-chan and friends'}</p>
         </div>
       </section>
 
@@ -70,32 +46,36 @@ export function FanGallery({ locale = 'ja' }: Props) {
             </div>
           </div>
 
-          {/* Gallery Grid */}
+          {featuredCharacters.length > 0 && (
+            <nav className="nk-fan-filter" aria-label={t('home:characters.tabsLabel')}>
+              <a href={withLang('/gallery', locale)} aria-current={!selected ? 'page' : undefined}>
+                {locale === 'ja' ? 'すべて' : 'All'}
+              </a>
+              {featuredCharacters.map(id => (
+                <a
+                  key={id}
+                  href={withLang(`/gallery?character=${id}`, locale)}
+                  aria-current={id === selected ? 'page' : undefined}
+                >
+                  {t(`home:characters.items.${id}.name`)}
+                </a>
+              ))}
+            </nav>
+          )}
+
           <div className="mt-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4" data-fan-gallery-list>
-              {initialItems.map(({ src, author }) => (
-                <GalleryItem
-                  key={src}
-                  src={src}
-                  {...buildItemMeta(t, author)}
-                  className="aspect-square"
-                  imageSizes="(max-width: 768px) 50vw, 25vw"
-                />
-              ))}
+              {cards.slice(0, PAGE_SIZE)}
             </div>
             {hasMore && (
-              <div data-fan-gallery-sentinel className="mt-8 py-4 text-center text-sm text-gray-500" aria-hidden="true">
-                {t('gallery:fan.loading')}
-              </div>
-            )}
-            {hasMore && (
-              <script
-                type="application/json"
-                data-fan-gallery-remaining
-                data-fan-gallery-page-size={PAGE_SIZE}
-                // eslint-disable-next-line react/no-danger
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(remainingPayload).replace(/</g, '\\u003c') }}
-              />
+              <>
+                <div data-fan-gallery-sentinel className="mt-8 py-4 text-center text-sm text-gray-500" aria-hidden="true">
+                  {t('gallery:fan.loading')}
+                </div>
+                <template data-fan-gallery-remaining data-fan-gallery-page-size={PAGE_SIZE}>
+                  {cards.slice(PAGE_SIZE)}
+                </template>
+              </>
             )}
           </div>
         </div>

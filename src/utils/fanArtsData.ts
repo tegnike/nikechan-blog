@@ -1,12 +1,9 @@
+import { characterFanArt, featuredCharacters, type FanArtItem } from './characterFanArt'
 import { galleryImageUrl } from './galleryImages'
-
-export type FanArtItem = {
-  src: string;
-  author: string; // Xのユーザー名（フォルダ名）
-};
 
 // 掲載情報のみを管理。画像本体は nikechan-blog-images R2 バケットに保存。
 export const fanArts: FanArtItem[] = [
+  ...featuredCharacters.flatMap(characterFanArt),
   { src: galleryImageUrl("/images/fan_arts/nmkenji/maturi.webp"), author: "nmkenji" },
   { src: galleryImageUrl("/images/fan_arts/0235_jp/Generated_Image_August_30_2025_-_10_59AM.webp"), author: "0235_jp" },
   { src: galleryImageUrl("/images/fan_arts/mei_999_/Gemini_Generated_Image_oizcz0oizcz0oizc.webp"), author: "mei_999_" },

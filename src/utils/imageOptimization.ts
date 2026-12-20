@@ -34,11 +34,13 @@ export const getOptimizedImageSources = (src: string): OptimizedImageSources | u
 
   const relativePath = sourcePath.slice(rule.sourcePrefix.length)
   // Encode spaces in file names so srcset remains a valid list of URL candidates.
-  const optimizedBase = encodeURI(galleryImageUrl(`${rule.optimizedPrefix}${stripExtension(relativePath)}`))
+  const optimizedBase = `${rule.optimizedPrefix}${stripExtension(relativePath)}`
   const [smallWidth, largeWidth] = rule.widths
+  const small = encodeURI(galleryImageUrl(`${optimizedBase}-${smallWidth}.webp`))
+  const large = encodeURI(galleryImageUrl(`${optimizedBase}-${largeWidth}.webp`))
 
   return {
-    src: `${optimizedBase}-${smallWidth}.webp`,
-    srcSet: `${optimizedBase}-${smallWidth}.webp ${smallWidth}w, ${optimizedBase}-${largeWidth}.webp ${largeWidth}w`,
+    src: small,
+    srcSet: `${small} ${smallWidth}w, ${large} ${largeWidth}w`,
   }
 }

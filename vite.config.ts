@@ -1,10 +1,12 @@
+import { existsSync } from 'node:fs'
 import build, { defaultOptions as cloudflareWorkersBuildOptions } from '@hono/vite-build/cloudflare-workers'
 import devServer from '@hono/vite-dev-server'
 import adapter from '@hono/vite-dev-server/cloudflare'
 import { defineConfig, loadEnv } from 'vite'
+import galleryManifest from './content/gallery-image-manifest.json'
 
 // mode が `client` のときはクライアントスクリプト専用ビルド設定を返す
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const serverEnv = loadEnv(mode, process.cwd(), '')
   for (const [key, value] of Object.entries(serverEnv)) {
@@ -30,9 +32,16 @@ export default defineConfig(({ mode }) => {
     }
   }
 
+  // 公開前の作品は実ファイルを持つ開発環境でだけ表示する。画像はビルドに含めない。
+  const staged = galleryManifest.filter(entry => 'staged' in entry && entry.staged).map(entry => '/' + entry.key)
+  const preview = command === 'serve' && staged.every(path => existsSync('public' + path))
+  const localImages = preview ? staged : []
+
   // server ビルド & dev サーバー設定
   return {
     define: {
+      'import.meta.env.GALLERY_LOCAL': JSON.stringify(localImages),
+      'import.meta.env.GALLERY_UNAVAILABLE': JSON.stringify(preview ? [] : staged),
       'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(env.VITE_SUPABASE_URL),
       'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(env.VITE_SUPABASE_ANON_KEY),
       'import.meta.env.VITE_BUILD_SHA': JSON.stringify(env.VITE_BUILD_SHA),
@@ -90,6 +99,7 @@ export default defineConfig(({ mode }) => {
           /^\/manifest\.json$/,
           /^\/robots\.txt$/,
           /^\/sitemap\.xml$/,
+          ...localImages,
         ]
       })
     ]

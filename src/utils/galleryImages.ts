@@ -7,7 +7,9 @@ export const GALLERY_IMAGE_PREFIXES = [
   '/images/optimized/illustrations/',
 ] as const
 
+const local = new Set<string>(import.meta.env.GALLERY_LOCAL ?? [])
+
 export const galleryImageUrl = (path: string): string =>
-  GALLERY_IMAGE_PREFIXES.some(prefix => path.startsWith(prefix))
+  !local.has(path) && GALLERY_IMAGE_PREFIXES.some(prefix => path.startsWith(prefix))
     ? `${GALLERY_IMAGE_ORIGIN}${path}`
     : path
