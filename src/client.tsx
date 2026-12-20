@@ -1176,6 +1176,75 @@ function bootstrap() {
     if (firstId) selectPlatform(firstId)
   }
 
+  function setupGalleryRow(row: HTMLElement) {
+    const track = row.firstElementChild
+    if (!(track instanceof HTMLElement)) return
+
+    // 同じ作品列を2組並べたうちの1組が1周。逆再生の列も指と同じ方向に動かす。
+    const moveBy = (pixels: number) => {
+      const animation = track.getAnimations()[0]
+      const timing = animation?.effect?.getTiming()
+      if (!timing) {
+        // 動きを減らす設定とキーボード操作時は複製を隠して通常のスクロールにする。
+        row.scrollLeft += pixels
+        return
+      }
+      const duration = Number(timing.duration)
+      const direction = timing.direction === 'reverse' ? -1 : 1
+      const delta = direction * pixels * duration / (track.offsetWidth / 2)
+      animation.currentTime = (Number(animation.currentTime) + delta) % duration + duration
+    }
+
+    row.addEventListener('wheel', event => {
+      if (event.ctrlKey) return
+      const shiftWheel = event.shiftKey && !event.deltaX
+      if (!shiftWheel && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? row.clientWidth : 1
+      event.preventDefault()
+      moveBy((shiftWheel ? event.deltaY : event.deltaX) * unit)
+    }, { passive: false })
+
+    let pointer: { id: number; x: number; y: number } | undefined
+    let dragged = false
+    row.addEventListener('dragstart', event => event.preventDefault())
+    row.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return
+      dragged = false
+      if (event.pointerType === 'touch' && !track.getAnimations().length) return
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY }
+      event.target.setPointerCapture(event.pointerId)
+    })
+    row.addEventListener('pointermove', event => {
+      if (pointer?.id !== event.pointerId) return
+      // scrollLeft が整数に丸められる環境でも、細かな移動を取りこぼさない。
+      const dx = Math.round(pointer.x) - Math.round(event.clientX)
+      if (!dragged) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(pointer.y - event.clientY)) return
+        dragged = true
+        row.setAttribute('data-dragging', '')
+      }
+      moveBy(dx)
+      pointer.x = event.clientX
+    })
+    row.addEventListener('lostpointercapture', event => {
+      if (pointer?.id !== event.pointerId) return
+      pointer = undefined
+      row.removeAttribute('data-dragging')
+    })
+    // ドラッグ終了時のクリックだけを抑止し、タップとキーボード操作は通す。
+    row.addEventListener('click', event => {
+      if (!dragged || event.detail === 0) return
+      event.preventDefault()
+      event.stopPropagation()
+    }, true)
+    row.addEventListener('focusin', event => {
+      if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return
+      const card = event.target.closest('.nk-fan-card') ?? event.target
+      card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+    })
+  }
+
   function setupCharacterFanArt() {
     const section = document.querySelector<HTMLElement>('.nk-fan-art')
     const button = section?.querySelector<HTMLButtonElement>('.nk-fan-art__pause')
@@ -1184,12 +1253,6 @@ function bootstrap() {
     button.addEventListener('click', () => {
       const paused = section.toggleAttribute('data-paused')
       button.ariaLabel = (paused ? button.dataset.resume : button.dataset.pause) ?? ''
-    })
-
-    // 一部だけ見えている作品でも、Tab移動時に絵と作者名をまとめて表示する。
-    section.addEventListener('focusin', event => {
-      if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return
-      event.target.closest('.nk-fan-card')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
     })
   }
 
@@ -1487,6 +1550,7 @@ function bootstrap() {
     setupTwitterEmbeds() // Twitter埋め込みウィジェット
     setupWorldPlatformMap() // Worldページ放射状プラットフォームマップ
     setupAiNewsInfiniteScroll() // AIニュース無限スクロール
+    document.querySelectorAll<HTMLElement>('[data-gallery-row]').forEach(setupGalleryRow)
     setupCharacterFanArt()
     setupFanGalleryInfiniteScroll() // ファンアートギャラリー無限スクロール
   })

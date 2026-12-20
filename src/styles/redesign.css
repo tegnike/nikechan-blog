@@ -1013,21 +1013,50 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
   rotate: -3deg;
 }
 
-.nk-gallery__row {
-  display: flex;
-  gap: 18px;
-  width: max-content;
+/* トップとキャラクター詳細の横スクロール。各列の操作はその列だけに適用する。 */
+[data-gallery-row] {
+  min-width: 0;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-gallery-row] > * {
   animation: nk-marquee 60s linear infinite;
 }
 
-.nk-gallery__row:nth-child(2) {
+[data-gallery-row]:nth-child(2) > * {
   animation-duration: 75s;
   animation-direction: reverse;
 }
 
-.nk-gallery__band:hover .nk-gallery__row,
-.nk-gallery__band:focus-within .nk-gallery__row {
+[data-gallery-row][data-dragging] > *,
+.nk-fan-art[data-paused] .nk-fan-art__track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  [data-gallery-row]:hover > * {
+    animation-play-state: paused;
+  }
+
+  [data-gallery-row] :is(a, button) {
+    cursor: grab;
+  }
+
+  [data-gallery-row][data-dragging],
+  [data-gallery-row][data-dragging] * {
+    cursor: grabbing;
+  }
+}
+
+.nk-gallery__row {
+  display: flex;
+  gap: 18px;
+  /* 末尾にも余白を入れて、移動距離の半分をちょうど1周にする */
+  padding-right: 18px;
+  width: max-content;
 }
 
 .nk-gallery__row a {
@@ -1039,8 +1068,10 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 }
 
 .nk-gallery__row img {
-  width: 260px;
-  height: 260px;
+  /* ワイド画面でも8枚の幅が表示領域を下回らないようにする */
+  width: max(260px, 14vw);
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
 }
 
@@ -2049,7 +2080,6 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 }
 
 .nk-fan-art__window {
-  overflow: clip;
   padding-block: 9px;
 }
 
@@ -2059,13 +2089,7 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
   width: max-content;
 }
 
-.nk-fan-art__track {
-  animation: nk-marquee 60s linear infinite;
-}
-
 .nk-fan-art__window:nth-child(2) .nk-fan-art__track {
-  animation-duration: 75s;
-  animation-direction: reverse;
   animation-delay: -12s;
 }
 
@@ -2077,17 +2101,6 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 
 .nk-fan-art__set .nk-fan-card {
   width: clamp(158px, 46vw, 236px);
-}
-
-.nk-fan-art[data-paused] .nk-fan-art__track,
-.nk-fan-art__band:focus-within .nk-fan-art__track {
-  animation-play-state: paused;
-}
-
-@media (hover: hover) {
-  .nk-fan-art__band:hover .nk-fan-art__track {
-    animation-play-state: paused;
-  }
 }
 
 .nk-fan-card {
@@ -2148,38 +2161,43 @@ body.site-mobile-menu-open .site-header--overlay .site-header__logo img {
 }
 
 /* キーボード移動時は本来の順序で全作品にフォーカスできるようにする */
-.nk-fan-art__band:has(:focus-visible) {
+:is(.nk-gallery__band, .nk-fan-art__band):has(:focus-visible) {
+  width: auto;
   margin-inline: 0;
   rotate: none;
 }
 
-.nk-fan-art__window:has(:focus-visible) {
+[data-gallery-row]:has(:focus-visible) {
   overflow-x: auto;
+  touch-action: auto;
 }
 
-.nk-fan-art__window:has(:focus-visible) .nk-fan-art__track {
+[data-gallery-row]:has(:focus-visible) > * {
   animation: none;
 }
 
-.nk-fan-art__window:has(:focus-visible) .nk-fan-art__set[aria-hidden] {
+[data-gallery-row]:has(:focus-visible) > * > [aria-hidden] {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nk-gallery__band,
   .nk-fan-art__band {
+    width: auto;
     margin-inline: 0;
     rotate: none;
   }
 
-  .nk-fan-art__window {
+  [data-gallery-row] {
     overflow-x: auto;
+    touch-action: auto;
   }
 
-  .nk-fan-art__track {
+  [data-gallery-row] > * {
     animation: none;
   }
 
-  .nk-fan-art__set[aria-hidden],
+  [data-gallery-row] > * > [aria-hidden],
   .nk-fan-art__pause {
     display: none;
   }

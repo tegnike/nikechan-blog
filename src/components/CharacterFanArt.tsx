@@ -39,7 +39,7 @@ export function CharacterFanArt({ character, locale }: Props) {
       </div>
       <div className="nk-fan-art__band" id="fan-art-rows">
         {rows.map(row => (
-          <div className="nk-fan-art__window" key={row[0].src}>
+          <div className="nk-fan-art__window" data-gallery-row key={row[0].src}>
             <div className="nk-fan-art__track">
               {[false, true].map(duplicate => (
                 <div key={String(duplicate)} className="nk-fan-art__set" aria-hidden={duplicate || undefined}>

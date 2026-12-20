@@ -11,19 +11,21 @@ type GalleryItem = ReturnType<typeof getRandomGalleryItems>[number];
 /** 途切れずに流すため、同じ並びを2回続けて置く。2回目は読み上げとキーボード操作の対象から外す */
 function MarqueeRow({ items, href }: { items: GalleryItem[]; href: string }) {
   return (
-    <div className="nk-gallery__row">
-      {[0, 1].map((copy) =>
-        items.map((item) => (
-          <a
-            key={`${copy}-${item.id}`}
-            href={href}
-            aria-hidden={copy === 1 ? true : undefined}
-            tabIndex={copy === 1 ? -1 : undefined}
-          >
-            <img src={item.src} alt={copy === 0 ? item.alt : ''} width={260} height={260} loading="lazy" decoding="async" />
-          </a>
-        ))
-      )}
+    <div data-gallery-row>
+      <div className="nk-gallery__row">
+        {[0, 1].map((copy) =>
+          items.map((item) => (
+            <a
+              key={`${copy}-${item.id}`}
+              href={href}
+              aria-hidden={copy === 1 ? true : undefined}
+              tabIndex={copy === 1 ? -1 : undefined}
+            >
+              <img src={item.src} alt={copy === 0 ? item.alt : ''} width={260} height={260} loading="lazy" decoding="async" />
+            </a>
+          ))
+        )}
+      </div>
     </div>
   );
 }
