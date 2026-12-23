@@ -2,7 +2,7 @@ import { ArrowRight, CalendarDays, ExternalLink, Presentation } from 'lucide-rea
 import { type Locale } from '../i18n/config'
 import {
   developerActivities,
-  type DeveloperActivityKind,
+  activityKindLabels,
   type LocalizedText,
 } from '../utils/developerActivities'
 import { CharacterSectionHeading } from './CharacterDetail'
@@ -12,15 +12,6 @@ type Props = {
   limit?: number
   showAllLink?: boolean
   embedded?: boolean
-}
-
-const kindLabels: Record<DeveloperActivityKind, LocalizedText> = {
-  talk: { ja: '登壇', en: 'TALK' },
-  exhibition: { ja: '出展', en: 'EXHIBITION' },
-  cohost: { ja: '共催', en: 'CO-HOST' },
-  participation: { ja: '参加', en: 'PARTICIPATION' },
-  media: { ja: '掲載', en: 'MEDIA' },
-  writing: { ja: '執筆', en: 'WRITING' },
 }
 
 const formatDate = (date: string, locale: Locale) => {
@@ -64,7 +55,7 @@ export function DeveloperActivities({ locale, limit, showAllLink = false, embedd
           <li key={`${activity.date}-${activity.kind}`} className="developer-activity-card">
             <div className="developer-activity-card__meta">
               <span className={`developer-activity-card__kind developer-activity-card__kind--${activity.kind}`}>
-                {localize(kindLabels[activity.kind])}
+                {localize(activityKindLabels[activity.kind]).toUpperCase()}
               </span>
               <time dateTime={activity.date}>
                 <CalendarDays aria-hidden="true" />

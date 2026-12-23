@@ -3,7 +3,16 @@ export type LocalizedText = {
   en: string
 }
 
-export type DeveloperActivityKind = 'talk' | 'exhibition' | 'cohost' | 'participation' | 'media' | 'writing'
+// 活動の分類はこの5種類に固定。取材を受けた記事は「掲載」、自身で書いた記事は「執筆」。
+export const activityKindLabels = {
+  media: { ja: '掲載', en: 'Media' },
+  cohost: { ja: '共催', en: 'Co-host' },
+  writing: { ja: '執筆', en: 'Writing' },
+  talk: { ja: '登壇', en: 'Talk' },
+  exhibition: { ja: '出展', en: 'Exhibition' },
+} as const satisfies Record<string, LocalizedText>
+
+export type DeveloperActivityKind = keyof typeof activityKindLabels
 
 export type DeveloperActivityLink = {
   label: LocalizedText
@@ -30,6 +39,33 @@ export type DeveloperActivity = {
 
 // Public records of Nike's events, talks, media coverage, and writing. Add new entries in descending date order.
 export const developerActivities: DeveloperActivity[] = [
+  {
+    slug: 'levtech-lab-aituber-interview',
+    date: '2026-12-23',
+    kind: 'media',
+    title: {
+      ja: 'AITuberの技術だけでは越えられない壁。AITuberKit開発者ニケさんが探すAIにしかできない面白さ',
+      en: 'Beyond the technology: AITuberKit creator Nike on what makes AI streams uniquely entertaining',
+    },
+    description: {
+      ja: 'レバテックLABのインタビューで、AITuberKitを開発したきっかけや、視聴者のコメントで映像が変わるAIニケちゃんのライブ配信について話しました。',
+      en: 'In an interview with Levtech LAB, Nike discussed what inspired AITuberKit and how viewer comments change the scene in real time during AI Nike-chan’s livestreams.',
+    },
+    topics: [
+      { ja: 'AITuberKit', en: 'AITuberKit' },
+      { ja: 'AIニケちゃん', en: 'AI Nike-chan' },
+      { ja: 'インタビュー', en: 'Interview' },
+    ],
+    links: [
+      {
+        label: { ja: 'レバテックLABで読む', en: 'Read on Levtech LAB (Japanese)' },
+        url: {
+          ja: 'https://levtech.jp/media/detail_993/',
+          en: 'https://levtech.jp/media/detail_993/',
+        },
+      },
+    ],
+  },
   {
     slug: 'tripo-charakuru-christmas-hands-on',
     date: '2026-12-13',

@@ -2834,22 +2834,38 @@
   min-height: 30px;
   align-items: center;
   padding: 0 11px;
-  border: 1px solid var(--nk-line);
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
   border-radius: 999px;
-  background: var(--char-color);
-  color: #fff;
+  background: var(--nk-lilac);
+  color: var(--nk-ink);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.12em;
   line-height: 1;
 }
 
-.developer-activity-card__kind--exhibition {
-  background: #5a4c97;
+.developer-activity-card__kind--media {
+  background: var(--nk-cyan-pale);
+  color: color-mix(in srgb, var(--nk-ink) 65%, var(--nk-cyan));
 }
 
-.developer-activity-card__kind--participation {
-  background: #187d8c;
+.developer-activity-card__kind--cohost {
+  background: var(--nk-pink-pale);
+  color: color-mix(in srgb, var(--nk-ink) 55%, var(--nk-pink));
+}
+
+.developer-activity-card__kind--writing {
+  background: var(--nk-lilac);
+  color: var(--nk-violet);
+}
+
+.developer-activity-card__kind--talk {
+  background: #F9A3AB;
+}
+
+.developer-activity-card__kind--exhibition {
+  background: var(--nk-violet);
+  color: var(--nk-paper);
 }
 
 .developer-activity-card__meta time {
