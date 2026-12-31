@@ -122,7 +122,7 @@ const content = {
         '掲載を始めます。',
         '月に1回、数値の報告をお送りします。',
       ],
-      deadline: 'お申し込みは掲載を始める月の前の月のうちにお願いします（初回期間のお申し込みは2026年12月31日まで受け付けます）。',
+      deadline: '初回特別料金は1枠20,000円です。お申し込み・掲載ともに2027年1月31日までです。通常料金の場合は、掲載開始月の前月末までにお申し込みください。',
       contact: (
         <>
           お申し込みとお問い合わせは
@@ -253,7 +253,7 @@ const content = {
         'Your ad starts running.',
         'We send you a report with the numbers once a month.',
       ],
-      deadline: 'Please apply by the end of the month before the month your ad starts. (Applications for the launch period are accepted until December 31, 2026.)',
+      deadline: 'The special launch rate is ¥20,000 per slot. The deadline for applications and the last day of ad placement are both January 31, 2027. For standard bookings, please apply by the end of the month before your ad starts.',
       contact: (
         <>
           For applications and questions, contact us by{' '}
